@@ -1,0 +1,40 @@
+import React,{useState} from 'react'
+
+function HookCounter4() {
+
+
+    let initialState=0
+  const [state,setState]=useState(initialState)
+  
+      const increment = () =>
+      {
+          setState(function func(preveState)
+        {
+            return preveState+1
+        })
+      }
+  
+      const decrement = () =>
+      {
+          setState(preveState=>preveState+1)
+      }
+  
+      const clear = () =>
+      {
+          setState(0)
+      }
+  
+  
+  
+    return (
+    <div>
+      <h1>Counter</h1>
+      <div >Count-[{state}]</div>
+      <button onClick={increment}>Increment</button>
+      <button onClick={decrement}>Decrement</button>
+      <button onClick={clear}>Clear</button>
+    </div>
+  )
+}
+
+export default HookCounter4

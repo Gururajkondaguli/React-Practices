@@ -1,0 +1,84 @@
+// import React, { useState } from 'react'
+
+// function UseState() {
+  
+//   const [note,setNote]=useState('null')
+
+//   function addnote()
+//   {
+
+//   }
+
+//   function saved ()
+//   {
+       
+//   }
+
+//   function drop ()
+//   {
+//         setNote()
+//   }
+  
+  
+  
+//     return (
+//     <div>
+//         <button onClick={addnote}>Open</button>
+//          <button onClick={saved}>Save</button>
+//         <button onClick={drop}>Delete</button>
+//       <div>
+        
+        
+//         <div>
+//         <h1>Take Note</h1>
+//          </div>
+      
+      
+//       <div>
+//         <input/>
+//       </div>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default UseState
+import React, { useState } from 'react';
+
+function UseState() {
+  const [notes, setNotes] = useState([]);
+  const [currentNote, setCurrentNote] = useState('');
+
+  function addNote() {
+    if (currentNote.trim() === '') return;
+    setNotes([...notes, currentNote]);
+    setCurrentNote('');
+  }
+
+  function drop() {
+    setNotes(notes.slice(0, -1)); // delete last note
+  }
+
+  return (
+    <div>
+      <h1>Take Note</h1>
+      <input
+        type="text"
+        value={currentNote}
+        onChange={(e) => setCurrentNote(e.target.value)}
+        placeholder="Write your note here"
+      />
+      <div>
+        <button onClick={addNote}>Add Note</button>
+        <button onClick={drop}>Delete Last Note</button>
+      </div>
+      <ul>
+        {notes.map((note, index) => (
+          <li key={index}>{note}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default UseState;

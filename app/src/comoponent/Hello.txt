@@ -1,0 +1,9 @@
+import React from 'react'
+
+const Hello= (p) =>
+{
+ 
+    return <h1>Hello {p.name} how are you</h1>
+}
+
+export default Hello

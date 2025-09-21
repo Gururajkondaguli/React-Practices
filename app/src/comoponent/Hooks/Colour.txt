@@ -1,0 +1,28 @@
+import React, { useState } from 'react'
+
+function Colour() {
+  const [color,setColor]=useState('white')
+  
+function func()
+{
+    setColor(function(prev)
+{
+    if(prev==='white')
+    {
+        return 'black'
+    }
+    else{
+        return 'white'
+    }
+})
+}
+
+  
+    return (
+    <div style={{ backgroundColor: color}}>
+      <button onClick={func}>{color}</button>
+    </div>
+  )
+}
+
+export default Colour

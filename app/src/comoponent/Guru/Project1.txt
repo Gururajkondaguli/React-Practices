@@ -1,0 +1,70 @@
+import React, { useState } from 'react'
+import './Project1.css'
+
+function Project1() {
+  
+  const [user,setUser]=useState({
+    name: "John Doe",
+    email: "john@example.com",
+    age: 25
+  })
+  
+  const showData = (event) =>
+  {
+    setUser({...user,name:event.target.value})
+  }
+
+  const showData1 = (event) =>
+  {
+        setUser({...user,email:event.target.value})
+  }
+
+   const showData2 = (event) =>
+  {
+        setUser({...user,age:event.target.value})
+  }
+
+  const clear = () =>
+  {
+        setUser({name:"",email:"",age:""})
+  }
+  
+  
+    return (
+    <div>
+      <h1>Text Input User Input Hook</h1>
+      <input type='text'
+      onChange={showData}
+      value={user.name}
+      placeholder='Enter UserNamer'/>
+
+
+
+      <input 
+      type='email' 
+      onChange={showData1} 
+      value={user.email}
+      placeholder='Enter Email'/>
+
+
+      <input 
+      type='number' 
+      onChange={showData2} 
+      value={user.age}
+      placeholder='Enter Age'/>
+      
+      
+      <button onClick={clear}>Clear</button>
+ 
+
+     <form className='form'>
+      <h3>Current Info</h3>
+      <h1>Default Name-{user.name}</h1>
+      <h1>Default Email-{user.email}</h1>
+      <h1>Default Age-{user.age}</h1>
+     </form>
+    </div>
+  )
+}
+
+export default Project1

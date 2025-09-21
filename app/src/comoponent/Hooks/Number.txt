@@ -1,0 +1,28 @@
+import React, { useState } from 'react';
+import './Number.css';
+
+function Number() {
+  const [gen, setGen] = useState(null);
+
+  // Generate a random number between 1 and maxRange (inclusive)
+  function generate(maxRange) {
+    const randomNum = Math.floor(Math.random() * maxRange) + 1;
+    setGen(randomNum);
+  }
+
+  return (
+    <div>
+      <h1 className='H1'>Random Number Generator</h1>
+
+      <div className='container'>
+        <button onClick={() => generate(9)}>Generate Number Between 1-9</button>
+        <button onClick={() => generate(100)}>Generate Number Between 1-100</button>
+        <button onClick={() => generate(1000)}>Generate Number Between 1-1000</button>
+        <button onClick={() => generate(10000)}>Generate Number Between 1-10000</button>
+        {gen !== null && <h1>Generated Number: {gen}</h1>}
+      </div>
+    </div>
+  );
+}
+
+export default Number;

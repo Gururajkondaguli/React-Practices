@@ -1,0 +1,38 @@
+import React, { Component } from 'react'
+
+export class Message extends Component {
+  
+  constructor()
+  {
+    super()
+    {
+        this.state=
+        {
+            name:"How Are you"
+        }
+    }
+  }
+
+  changename()
+  {
+    this.setState=
+        {
+        name:"Please Subscribe My Youtube Channel"
+    }
+     
+    
+  }
+  
+  
+  
+    render() {
+    return (
+      <div>
+        <h1>Hi Bro {this.state.name}</h1>
+        <button onClick={ ()=>{this.changename()}}>Subscribe</button>
+      </div>
+    )
+  }
+}
+
+export default Message

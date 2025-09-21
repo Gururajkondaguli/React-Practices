@@ -1,0 +1,36 @@
+import React, { useState } from 'react'
+
+function Hide() {
+  const [isVisible, setIsVisible] = useState(true);
+   const [inputText, setInputText] = useState('');
+
+  // Function to toggle visibility
+  function toggleVisibility() {
+    if (isVisible === true) {
+      setIsVisible(false);
+    } else {
+      setIsVisible(true);
+    }
+  }
+
+  // JSX structure of the component
+  return (
+    <div>
+        {isVisible && (
+  <input
+    value={inputText}
+    onChange={(e) => setInputText(e.target.value)}
+    placeholder="Enter something"
+    type="text"
+  />
+)}  
+      <button onClick={toggleVisibility}>
+        {isVisible === true ? 'Hide Text' : 'Show Text'}
+      </button>
+      
+      
+    </div>
+  )
+}
+
+export default Hide
